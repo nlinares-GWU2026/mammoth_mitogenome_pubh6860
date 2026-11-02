@@ -56,7 +56,7 @@ tip_colors <- ifelse(grepl("^Post", tip_groups), "maroon", "darkblue")
 pdf(out_pdf, width = 11, height = 8)
 plot(tree_for_plot, tip.color = tip_colors, cex = 0.8, no.margin = FALSE, y.lim = c(-3, n_tips + 1))
 add.scale.bar(x = 0, y = -2)
-legend("topleft", legend = c("Post-bottleneck (Wrangel Island)", "Pre-bottleneck (Siberia)"),
+legend("topright", legend = c("Post-bottleneck (Wrangel Island)", "Pre-bottleneck (Siberia)"),
        text.col = c("maroon", "darkblue"),
        bty = "n")
 dev.off()
