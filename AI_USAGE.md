@@ -1,10 +1,6 @@
 # AI USAGE LOG
 Claude had access to my initial sources, accessions,aligned data, project idea, project guidelines, and goals in initial  chat.
-- **Tool:**
-- **What I was doing:**
-- **What I asked (verbatim):**
-- **Exact output (verbatim):**
-- **Verification:**
+
 ## Entry 1
 - **Tool:** Claude (Sonnet 5)
 - **What I was doing:** Finding the accession numbers for hte mammoth mitogenome samples.
