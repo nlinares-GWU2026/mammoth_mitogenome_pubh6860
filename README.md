@@ -26,7 +26,7 @@ Samples are grouped by **date and published haplotype, not by location**: two Wr
 
 ## Quick Start
 
-Requires Linux, macOS, or Windows with WSL2 (Ubuntu), and conda or mamba. 
+Requires Linux, macOS, or Windows with WSL2 (Ubuntu), and conda or mamba. (Can be copied all at once).
 
 ```bash
 git clone https://github.com/nlinares-GWU2026/mammoth_mitogenome_pubh6860.git
@@ -36,7 +36,7 @@ conda activate mammoth-project
 snakemake --cores 4
 ```
 
-Run all commands from the repository's top folder. Useful variants:
+Run all commands from the repository's top folder. Useful variants: (Run one at a time).
 
 ```bash
 snakemake -n -p                 # dry run: show what would run the exact commands
