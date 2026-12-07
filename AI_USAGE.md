@@ -1,8 +1,9 @@
 # AI USAGE LOG
 Claude had access to my initial sources, accessions,aligned data, project idea, project guidelines, and goals in initial  chat.
-
+Dates accessed: September 28th, 2026 - November 19th, 2026
+Claude (Sonnet 5.5 in browser version)
 ## Entry 1
-- **Tool:** Claude (Sonnet 5)
+- **Tool:** Claude (Sonnet 5.5 in browser version)
 - **What I was doing:** Finding the accession numbers for hte mammoth mitogenome samples.
 - **What I asked (verbatim):** "Where will the data for the mammoth's come from? Which study's accession numbers should I use to build the dataset for this project?" 
 - **Exact output (verbatim):** 
@@ -30,7 +31,7 @@ Got it — full accession table this time, columns and all. This fills in exactl
 - **Verification:** I opened the CSV and compared it to the Table 1 and information from Pečnerová et al. 2017. 
 
 ## Entry 2
-- **Tool:** Claude (Sonnet 5)
+- **Tool:** Claude (Sonnet 5.5 in browser version)
 - **What I was doing:** Grabbing the data from CLI.
 - **What I asked (verbatim):** "How can I aquire the data through CLI?"
 - **Exact output (verbatim):** 
@@ -56,7 +57,7 @@ Let me know once you've run it and gotten your `mammoth_mitogenomes.fasta` — n
 - **Verification:** I ran commands and verified that the FASTA file was downloaded onto my computer. 
 
 ## Entry 3
-- **Tool:** (Claude Sonnet 5)
+- **Tool:** Claude (Sonnet 5.5 in browser version)
 - **What I was doing:** Running alignment with MAFFT.
 - **What I asked (verbatim):** Can you help me align my FASTA sequences with MAFFT in WSL2/Ubuntu?"
 - **Exact output (verbatim):**
@@ -109,7 +110,7 @@ So concretely:
 - **Verification:** I successfully ran the MAFFT alignment and produced the FASTA as well as successfully verified the output in R. 
 
 ## Entry 4
-- **Tool:** Claude (Sonnet 5)
+- **Tool:** Claude (Sonnet 5.5 in browser version)
 - **What I was doing:** Choosing a model substitution.
 - **What I asked (verbatim):** "Can you help me write a script using ape and phangorn in R that tests substitution models for my dataset? 
 - **Exact output (verbatim):**
@@ -168,7 +169,7 @@ Run this top to bottom in your R console, and paste the sorted AIC table here on
 - **Verification:** Typed out the script myself, verified the output, inspected the results manually, researched the meaining of the output of the tests of both AIC (and subversions), the winning model of HKY+G(4)+I, and BIC and came to a logical conclusion of what model I would pick.
 
 ## Entry 5
-- **Tool:** Claude (Sonnet 5)
+- **Tool:** Claude (Sonnet 5.5 in browser version)
 - **What I was doing:** From the model selection of HKY+G(4)+I, building a phylogeny tree.
 - **What I asked (verbatim):** "Based off the results from the substitution model selection, I am going to choose HKY+G(4)+I, AIC and AICc's winning model. Mitochondrial DNA has rate variation and I would not want to exclude real genetic divergence with the bias that BIC would use. BIC chose the more simple HKY+I which is the simpler model. Can you help me write a script to construct a phylogeny tree using phangorn and build a plot?" (attached the results `mammoth_model_select_results.rds` and the sorted csv `mammoth_model_select_sorted_results.csv`).
 - **Exact output (verbatim):** 
@@ -315,7 +316,7 @@ Run that top to bottom — expect the `optim.pml()` line to take a few minutes g
 - **Verification:** I typed out and edited the code as I needed it. This code was causing issues for me and did not need all the extra steps Claude included. I edited the plot to fit what I found looked readable and clear. I also investigated the placement of P011 (pre-bottleneck) and noted the probability of its placement among the post-bottleneck group being due to its radiocarbon date and P011 having some of the most gaps in its sequence. 
 
 ## Entry 6
-- **Tool:** Claude (Sonnet 5)
+- **Tool:** Claude (Sonnet 5.5 in browser version)
 - **What I was doing:** Despite the metadata CSV labeling each sample as Pre- or Post- bottleneck, the diversity statistics needs the actual aligned sequences split into groups. So I needed to upload the aligned files and run diversity statistics with the 14 post-bottleneck and teh 28 pre-bottleneck. 
 - **What I asked (verbatim):** "Can you help me write a script that time-bins the aligned samples into pre- and post-bottle neck groups (referencing metadata `mammoth_mitogenome_accessions.cv`) and save into a FASTA file for both for downstream diversity statistics? I plan on computing nucleotide diversity (pi), segregating sites (S), and haplotype diversity (Hd).
 - **Exact output (verbatim):**
@@ -396,7 +397,7 @@ saveRDS(list(post = post_bottleneck, pre = pre_bottleneck),
 - **Verification:** I ran the script and inspected the output. The numbers were as I expected with the post-bottleneck containing 14 seqs and the pre-bottleneck containing 28 and both having 16905 nucleotides. Every seq matched to a group. 
 
 ## Entry 7
-- **Tool:** Claude (Sonnet 5.5)
+- **Tool:** Claude (Sonnet 5.5 in browser version)
 - **What I was doing:** Running diversity statistics.
 - **What I asked (verbatim):** "Can you help me write a script that measures these 3 diversity statistics on the `time_binned_alignments.rds` from the previous script using the same packages `ape` and `pegas`: 1) Nucleotide diversity - average fraction of sites where they differ (pi), 2) Segregating sites - number of alignment positions that vary within the group (S), and 3) Haplotype diversity - probability that two randomly chosen seqs are different haplotypes? Keep in mind when designing the script that the alignment of my sequences has gaps and N's so the diversity statistics should be run on those columns with a real base. 
 - **Exact output (verbatim):**
@@ -548,7 +549,7 @@ Pre      28      11153 0.0049454034               300           27     0.9973545
 ```
 
 ## Entry 8 
-- **Tool:** Claude (Sonnet 5.5)
+- **Tool:** Claude (Sonnet 5.5 in browser version)
 - **What I was doing:** Running hypothesis test
 - **What I asked (verbatim):** "I decided to keep complete deletion was chosen as the primary analysis with the pairwise analysis being a sensitivity check. Can you help me write a script that answers this Hypothesis 'H0: Pre-bottleneck and Post-bottleneck have the same nucleotide diversity (pi), so the group labels carry no information. H1: Post-bottleneck pi is lower than Pre-bottleneck pi.' I would like to run a permutation test on all samples since the samples are related to each other so a t-test would not work. I also want to run that same test without the 3 ancient indviduals (GilbertM20, GilbertM21, and GilbertM25) so I can check that the result doesn't depend on the ancient divergent clade inflating the Pre-bottleneck pi. Finally can you add a test that compares the Post-bottleneck against a large (10,000) amount of random draws of 14 samples from the Pre-bottleneck so the 14 vs. 18 mismatch is accounted for? This would affect segregating sites and haplotype counts.  
 - **Exact output (verbatim):**
@@ -761,7 +762,7 @@ Run the script and send me the console output for `test_summary` and `rare_summa
 - **Verification:** I typed up the script, compared my results against Claude's independently run python script.
 
 ## Entry 9:
-- **Tool:** Claude (Sonnet 5.5)
+- **Tool:** Claude (Sonnet 5.5 in browser version)
 - **What I was doing:** Implementing Snakemake
 - **What I asked (verbatim):** (attached repository) "Would Snakemake or Nextflow be able to be implemented into this project? If so, could you help me implement it? Which edits to scripts and the repo need to be made?" 
 - **Exact output (verbatim):**
@@ -1992,7 +1993,7 @@ git commit -m "Regenerate all outputs via Snakemake (conda R 4.5.3); model table
 - **Verification:** I ran each and every code as directed, retyped every script or file sent, understood the changes and the process, and ensured the final output was correct and logical. Claude said identical; the main diff showed a constant AIC offset; conclusions unchanged.
 
 ## Entry 10: 
-- **Tool:** Claude (Sonnet 5.5)
+- **Tool:** Claude (Sonnet 5.5 in browser version)
 - **What I was doing:** I was doing a final snakemake check and ran into an error about the diff in the AIC values which is bigger than the rounding values
 - **What I asked (verbatim):** 
 ```bash
@@ -2121,7 +2122,7 @@ Software versions for your Methods: R 4.5.3, ape 5.8.1, phangorn 2.12.1, seqinr 
 - **Verification:** I ran all the commands, understood and noted the errors, and thought through the solutions Claude gave me. It seemed plausible and justified for my report.  
 
 ## Entry 11:
-- **Tool:** Claude (Sonnet 5.5)
+- **Tool:** Claude (Sonnet 5.5 in browser version)
 - **What I was doing:** A final reproducability test.
 - **What I asked (verbatim):** (pasted versions of dependencies to Claude) + "Can you help me run one final from scratch reproducibility test?" 
 - **Exact output (verbatim):** 
